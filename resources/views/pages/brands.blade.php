@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('title','Brands & Partners')
+@section('meta_description','Learn about CAREGOFIRST LIMITED brand and supplier partnership approach for medical and healthcare products in Tanzania.')
+@section('content')
+<section class="page-hero"><span class="eyebrow">OUR PARTNERSHIP APPROACH</span><h1>Trusted products. Stronger partnerships.</h1><p>We work to connect healthcare providers with dependable medical equipment, laboratory products and healthcare supplies from suitable manufacturers and suppliers.</p></section>
+<section class="section container info-page-grid"><div><span class="eyebrow">BRANDS & MANUFACTURERS</span><h2>Quality-focused sourcing</h2><p>CAREGOFIRST LIMITED's product range covers medical equipment, laboratory products, diagnostic reagents, dialysis products, pharmaceuticals and veterinary healthcare supplies.</p><p>Brand and manufacturer information is confirmed against the specific product and current supplier documentation. Contact our team if you need an authorised brand, manufacturer catalogue or technical documentation for a procurement requirement.</p><a class="btn" href="{{ route('quote.cart') }}">Request product information</a></div><div class="info-highlight"><span>✚</span><h3>Manufacturer and product enquiries</h3><p>Tell us the brand, model or technical specification your facility requires. Our team can review the requirement and advise on availability and supporting documentation.</p></div></section>
+@endsection

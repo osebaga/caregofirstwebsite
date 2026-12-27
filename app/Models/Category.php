@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
+
+
+class Category extends Model
+{
+    protected $fillable = [
+        'name',
+        'slug',
+        'description'
+    ];
+
+    // Inatengeneza 'slug' yenyewe pindi jina linapohifadhiwa
+    protected static function boot()
+    {
+        parent::boot();
+        static::creating(function ($brand) {
+            $brand->slug = Str::slug($brand->name);
+        });
+    }
+
+    public function products(){
+        return $this->hasMany(Product::class);
+    }
+}
