@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\ContactMessage;
@@ -14,7 +15,7 @@ class WebsiteController extends Controller
 {
     public function home()
     {
-        return view('pages.home', [
+        return view('website.pages.home', [
             'products' => Product::where('is_website_visible', true)->latest()->take(3)->get(),
             'articles' => NewsArticle::where('is_published', true)->latest('published_at')->take(3)->get(),
             'sliders' => Slider::where('is_active', true)->orderBy('sort_order')->get(),
@@ -22,7 +23,11 @@ class WebsiteController extends Controller
         ]);
     }
 
-    public function about() { $about = AboutUs::where('is_active', true)->latest('id')->first(); return view('pages.about', compact('about')); }
+    public function about()
+    {
+        $about = AboutUs::where('is_active', true)->latest('id')->first();
+        return view('website.pages.about', compact('about'));
+    }
 
     public function products(Request $request)
     {
@@ -39,13 +44,13 @@ class WebsiteController extends Controller
         if ($request->filled('q')) {
             $term = trim((string) $request->input('q'));
             $query->where(function ($productQuery) use ($term) {
-                $productQuery->where('name', 'like', '%'.$term.'%')
-                    ->orWhere('summary', 'like', '%'.$term.'%')
-                    ->orWhere('description', 'like', '%'.$term.'%');
+                $productQuery->where('name', 'like', '%' . $term . '%')
+                    ->orWhere('summary', 'like', '%' . $term . '%')
+                    ->orWhere('description', 'like', '%' . $term . '%');
             });
         }
 
-        return view('pages.products', [
+        return view('website.pages.products', [
             'products' => $query->latest()->paginate(9)->withQueryString(),
             'categories' => Category::orderBy('name')->get(),
         ]);
@@ -54,37 +59,41 @@ class WebsiteController extends Controller
     public function product(string $slug)
     {
         $product = Product::where('slug', $slug)->where('is_website_visible', true)->firstOrFail();
-        return view('pages.product', compact('product'));
+        return view('website.pages.product', compact('product'));
     }
 
     public function news()
     {
-        return view('pages.news', ['articles' => NewsArticle::where('is_published', true)->latest('published_at')->paginate(9)]);
+        return view('website.pages.news', ['articles' => NewsArticle::where('is_published', true)->latest('published_at')->paginate(9)]);
     }
 
     public function article(string $slug)
     {
         $article = NewsArticle::where('slug', $slug)->where('is_published', true)->firstOrFail();
-        return view('pages.article', compact('article'));
+        return view('website.pages.article', compact('article'));
     }
 
 
     public function brands()
     {
-        return view('pages.brands');
+        return view('website.pages.brands');
     }
 
     public function industries()
     {
-        return view('pages.industries');
+        return view('website.pages.industries');
     }
 
     public function procurement()
     {
-        return view('pages.procurement');
+        return view('website.pages.procurement');
     }
 
-    public function contact() { $contact = ContactUs::where('is_active', true)->latest('id')->first(); return view('pages.contact', compact('contact')); }
+    public function contact()
+    {
+        $contact = ContactUs::where('is_active', true)->latest('id')->first();
+        return view('website.pages.contact', compact('contact'));
+    }
 
     public function sendMessage(Request $request)
     {

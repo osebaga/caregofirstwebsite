@@ -33,8 +33,10 @@
         <div class="nav-wrap">
             <a href="{{ route('home') }}" class="brand" aria-label="CAREGOFIRST LIMITED home">
                 <img class="site-logo" src="{{ $publicLogo }}" alt="CAREGOFIRST LIMITED official logo">
-                <span class="brand-name">{{ $siteSettings['site_name'] ?? 'CAREGOFIRST LIMITED' }}<small>MEDICAL &
-                        HEALTHCARE SUPPLIES</small></span>
+                <span class="brand-name">{{ $siteSettings['site_name'] ?? 'CAREGOFIRST LIMITED' }}
+                    {{-- <small>MEDICAL &
+                        HEALTHCARE SUPPLIES</small> --}}
+                    </span>
             </a>
             <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
             <nav class="nav-links">
@@ -43,7 +45,7 @@
                 <a class="{{ request()->routeIs('products*') ? 'active' : '' }}"
                     href="{{ route('products') }}">Products</a>
                 <div class="nav-dropdown">
-                    <button type="button" class="nav-dropdown-toggle">Solutions
+                    <button type="button" class="nav-dropdown-toggle">Our Products & Solutions
                         <span>⌄</span></button>
                     <div class="nav-dropdown-menu"><a href="{{ route('brands') }}">Brands & Partners</a><a
                             href="{{ route('industries') }}">Industries We Serve</a><a
@@ -59,7 +61,7 @@
                 <a class="btn btn-small"
                     href="{{ route('login') }}">Login</a>
                     <a class="btn btn-small"
-                    href="{{ route('quote.cart') }}">Request a Quote @if (($quoteCartCount ?? 0) > 0)
+                    href="{{ route('quote.cart') }}">Request a Quotation @if (($quoteCartCount ?? 0) > 0)
                         <span class="quote-count">{{ $quoteCartCount }}</span>
                     @endif
                 </a>
@@ -74,8 +76,10 @@
             <div><a href="{{ route('home') }}" class="brand footer-brand">
                 <img class="site-logo"
                         src="{{ $publicLogo }}" alt="CAREGOFIRST LIMITED official logo"><span
-                        class="brand-name">{{ $siteSettings['site_name'] ?? 'CAREGOFIRST LIMITED' }}<small>MEDICAL &
-                            HEALTHCARE SUPPLIES</small></span></a>
+                        class="brand-name">{{ $siteSettings['site_name'] ?? 'CAREGOFIRST LIMITED' }}
+                        {{-- <small>MEDICAL &
+                            HEALTHCARE SUPPLIES</small> --}}
+                        </span></a>
                 <p>{{ $siteSettings['tagline'] ?? 'Care Comes First. Dependable healthcare equipment and medical products for better care.' }}
                 </p>
             </div>

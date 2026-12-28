@@ -1,14 +1,15 @@
 @extends('layouts.app')
 @section('title', 'Home')
-@section('meta_description', 'CAREGOFIRST LIMITED supplies medical equipment, laboratory products, diagnostic reagents
-    and healthcare supplies. Care Comes First.')
+@section('meta_description',
+    'CAREGOFIRST LIMITED supplies medical equipment, laboratory products, diagnostic reagents
+    and healthcare supplies. Quality Medical Supplies For Better Healthcare.')
 @section('content')
     @if (isset($sliders) && $sliders->count())
         <section class="hero hero-slider" data-home-slider>
             @foreach ($sliders as $slide)
                 <div class="hero-slide" data-home-slide style="{{ $loop->first ? '' : 'display:none' }}">
                     <div class="hero-copy">
-                        <span class="eyebrow">CARE COMES FIRST</span>
+                        <span class="eyebrow">Quality Medical Supplies For Better Healthcare</span>
                         <h1>{{ $slide->title }}</h1>
                         <p>{{ $slide->subtitle }}</p>
                         @if ($slide->button_url)
@@ -18,7 +19,8 @@
                     </div>
                     <div class="hero-visual"><img src="{{ asset('storage/' . $slide->image) }}" alt="{{ $slide->title }}">
                         <div class="visual-tag"><span class="tag-icon">✚</span>
-                            <div><strong>Care Comes First.</strong><small>Dependable healthcare solutions</small></div>
+                            <div><strong>Quality Medical Supplies For Better Healthcare.</strong><small>Dependable
+                                    healthcare solutions</small></div>
                         </div>
                     </div>
                 </div>
@@ -27,20 +29,29 @@
     @else
         <section class="hero">
             <div class="hero-copy">
-                <span class="eyebrow"><span class="eyebrow-dot"></span> CARE COMES FIRST</span>
-                <h1>Healthcare solutions built around <span>better care.</span></h1>
-                <p>Supplying medical equipment, laboratory products, diagnostic reagents, dialysis products, pharmaceuticals
-                    and veterinary healthcare supplies to healthcare providers across Tanzania.</p>
-                <div class="hero-actions"><a href="{{ route('products') }}" class="btn">Explore our products
-                        <span>↗</span></a><a href="{{ route('quote.cart') }}" class="btn">Request a Quote</a>
+                <span class="eyebrow">
+                    <span class="eyebrow-dot"></span> Quality Medical Supplies For Better Healthcare</span>
+                <h1>CAREGOFIRST LIMITED
+                    <span>better care.</span>
+                </h1>
+                <p> Supplies Medical Equipment, Laboratory Consumables, Diagnostic Reagents, Dialysis Consumables, Dental
+                    and Healthcare Products to Hospitals, Laboratories, Clinics and Healthcare Institution, across Tanzania
+                </p>
+                <div class="hero-actions">
+                    <a href="{{ route('products') }}" class="btn">Explore products
+                        <span>↗</span></a>
+                    <a href="{{ route('quote.cart') }}" class="btn">Request a Quotation</a>
+                    <a href="{{ route('contact') }}" class="btn">Contact Us</a>
+
                 </div>
-                <div class="hero-proof"><span>✓ Quality-focused products</span><span>✓ Responsive support</span></div>
+                {{-- <div class="hero-proof"><span>✓ Quality-focused products</span><span>✓ Responsive support</span></div> --}}
             </div>
             <div class="hero-visual">
                 <img src="{{ asset('images/medical-hero.webp') }}"
                     alt="Modern hospital diagnostic imaging equipment in a clean clinical environment">
                 <div class="visual-tag"><span class="tag-icon">✚</span>
-                    <div><strong>Care Comes First.</strong><small>Supporting better healthcare every day</small></div>
+                    <div><strong>Quality Medical Supplies For Better Healthcare.</strong><small>Supporting better healthcare
+                            every day</small></div>
                 </div>
                 <div class="hero-image-caption">MEDICAL EQUIPMENT · LABORATORY · DIAGNOSTICS</div>
             </div>
@@ -48,18 +59,19 @@
     @endif
     <section class="trust-strip">
         <div><span class="trust-icon">✚</span>
-            <div><strong>Quality you can trust</strong><span>Carefully selected healthcare products</span></div>
+            <div><strong>Quality you can trust</strong>
+            <span>Carefully selected healthcare products from certified manufacturers & suppliers.</span></div>
         </div>
         <div><span class="trust-icon">◎</span>
-            <div><strong>Reliable partnership</strong><span>Support for your healthcare team</span></div>
+            <div><strong>Reliable Supply</strong><span>Dependable product sourcing and supply solutions.</span></div>
         </div>
         <div><span class="trust-icon">♡</span>
-            <div><strong>People-first care</strong><span>Solutions focused on better outcomes</span></div>
+            <div><strong>Customer-Focused Support</strong><span>Responsive service and professional customer assistance.</span></div>
         </div>
     </section>
     <section class="section container solutions-section">
         <div class="section-heading">
-            <div><span class="eyebrow">OUR SOLUTIONS</span>
+            <div><span class="eyebrow"> OUR PRODUCTS & SOLUTIONS</span>
                 <h2>Medical and laboratory supplies</h2>
                 <p>Explore the key product areas we support across healthcare, diagnostics and veterinary services.</p>
             </div><a class="text-link" href="{{ route('products') }}">Explore all products <span>↗</span></a>
@@ -88,8 +100,7 @@
                 <a class="product-card" href="{{ route('products.show', $product->slug) }}">
                     <div class="product-art">
                         @if ($product->image)
-                            <img src="{{ $product->website_image_url }}"
-                            alt="{{ $product->name }}">@else<span>✚</span>
+                        <img src="{{ $product->website_image_url }}" alt="{{ $product->name }}">@else<span>✚</span>
                         @endif
                     </div>
                     <div class="product-info"><small>{{ $product->website_category_label }}</small>
@@ -109,7 +120,8 @@
                 <h2>Care Comes First.</h2>
                 <p>We believe dependable products, thoughtful service and strong partnerships help healthcare professionals
                     focus on what matters most: caring for people.</p>
-            </div><a href="{{ route('about') }}" class="btn btn-white" style="color: white">Discover CAREGOFIRST LIMITED <span>↗</span></a>
+            </div><a href="{{ route('about') }}" class="btn btn-white" style="color: white">Discover CAREGOFIRST LIMITED
+                <span>↗</span></a>
         </div>
     </section>
     <section class="section container">
