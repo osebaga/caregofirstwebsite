@@ -13,7 +13,7 @@ class QuoteController extends Controller
     {
         $cart = $this->cart($request);
         $products = Product::whereIn('id', array_keys($cart))->where('is_website_visible', true)->get()->keyBy('id');
-        return view('pages.quotes.cart', compact('cart', 'products'));
+        return view('website.pages.quotes.cart', compact('cart', 'products'));
     }
 
     public function add(Request $request, Product $product)
@@ -51,7 +51,7 @@ class QuoteController extends Controller
     {
         [$cart, $products] = $this->cartProducts($request);
         if ($products->isEmpty()) return redirect()->route('products')->with('success', 'Choose at least one product before requesting a quotation.');
-        return view('pages.quotes.checkout', compact('cart', 'products'));
+        return view('website.pages.quotes.checkout', compact('cart', 'products'));
     }
 
     public function submit(Request $request)
@@ -103,12 +103,12 @@ class QuoteController extends Controller
     public function thanks(string $reference)
     {
         $quote = QuoteRequest::where('reference', $reference)->firstOrFail();
-        return view('pages.quotes.thanks', compact('quote'));
+        return view('website.pages.quotes.thanks', compact('quote'));
     }
 
     public function trackForm()
     {
-        return view('pages.quotes.track');
+        return view('website.pages.quotes.track');
     }
 
     public function track(Request $request)
@@ -116,7 +116,7 @@ class QuoteController extends Controller
         $data = $request->validate(['reference' => ['required', 'string', 'max:32'], 'email' => ['required', 'email', 'max:190']]);
         $quote = QuoteRequest::with('items')->where('reference', $data['reference'])->where('email', $data['email'])->first();
         if (!$quote) return back()->withErrors(['reference' => 'We could not find a quotation matching that reference and email.']);
-        return view('pages.quotes.track-result', compact('quote'));
+        return view('website.pages.quotes.track-result', compact('quote'));
     }
 
     private function cart(Request $request): array

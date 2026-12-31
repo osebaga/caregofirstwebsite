@@ -75,27 +75,114 @@ class WebsiteManagementController extends Controller
         return view('website.settings', compact('settings'));
     }
 
-    public function updateSettings(Request $request)
-    {
-        $data = $request->validate([
-            'site_name' => ['nullable', 'string', 'max:180'],
-            'tagline' => ['nullable', 'string', 'max:255'],
-            'email' => ['nullable', 'email', 'max:190'],
-            'phone' => ['nullable', 'string', 'max:60'],
-            'whatsapp' => ['nullable', 'string', 'max:60'],
-            'address' => ['nullable', 'string', 'max:500'],
-            'facebook' => ['nullable', 'url', 'max:500'],
-            'instagram' => ['nullable', 'url', 'max:500'],
-            'linkedin' => ['nullable', 'url', 'max:500'],
-            'footer_text' => ['nullable', 'string', 'max:1000'],
-        ]);
-        foreach ($data as $key => $value) SiteSetting::updateOrCreate(['key' => $key], ['value' => $value, 'type' => 'text']);
-        if ($request->hasFile('logo')) {
-            $request->validate(['logo' => ['image', 'max:4096']]);
-            SiteSetting::updateOrCreate(['key' => 'logo'], ['value' => $request->file('logo')->store('site', 'public'), 'type' => 'image']);
+    // public function updateSettings(Request $request)
+    // {
+    //     // dd($request->all());
+    //     $data = $request->validate([
+    //         'site_name' => ['nullable', 'string', 'max:180'],
+    //         'tagline' => ['nullable', 'string', 'max:255'],
+    //         'email' => ['nullable', 'email', 'max:190'],
+    //         'phone' => ['nullable', 'string', 'max:60'],
+    //         'whatsapp' => ['nullable', 'string', 'max:60'],
+    //         'address' => ['nullable', 'string', 'max:500'],
+    //         'facebook' => ['nullable', 'url', 'max:500'],
+    //         'instagram' => ['nullable', 'url', 'max:500'],
+    //         'linkedin' => ['nullable', 'url', 'max:500'],
+    //         'footer_text' => ['nullable', 'string', 'max:1000'],
+    //         'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
+
+    //     ]);
+    //     foreach ($data as $key => $value)
+    //         SiteSetting::updateOrCreate(['key' => $key], ['value' => $value, 'type' => 'text']);
+    //     // if ($request->hasFile('logo')) {
+    //     //     $request->validate(['logo' => ['image', 'max:4096']]);
+    //     //     SiteSetting::updateOrCreate(['key' => 'logo'], ['value' => $request->file('logo')->store('site', 'public'), 'type' => 'image']);
+    //     // }
+
+
+    // $imageName = null;
+    // if ($request->hasFile('logo')) {
+    //     $image = $request->file('logo');
+    //     // $request->validate(['logo' => ['image', 'max:4096']]);
+    //     SiteSetting::updateOrCreate(['key' => 'logo'], 
+    //     ['value' => $request->file('logo')->store('site', 'public'), 'type' => 'image']);
+        
+    //     $imageName = time() . '.' . $image->getClientOriginalExtension();
+    //     $image->move(public_path('uploads/system'), $imageName);
+    // }
+
+
+    //     return back()->with('success', 'Website settings updated.');
+    // }
+
+
+
+
+public function updateSettings(Request $request)
+{
+    $data = $request->validate([
+        'site_name'   => ['nullable', 'string', 'max:180'],
+        'tagline'     => ['nullable', 'string', 'max:255'],
+        'email'       => ['nullable', 'email', 'max:190'],
+        'phone'       => ['nullable', 'string', 'max:60'],
+        'whatsapp'    => ['nullable', 'string', 'max:60'],
+        'address'     => ['nullable', 'string', 'max:500'],
+        'facebook'    => ['nullable', 'url', 'max:500'],
+        'instagram'   => ['nullable', 'url', 'max:500'],
+        'linkedin'    => ['nullable', 'url', 'max:500'],
+        'footer_text' => ['nullable', 'string', 'max:1000'],
+        'logo'        => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:4096'],
+    ]);
+
+    // Save text settings
+    foreach ($data as $key => $value) {
+
+        // Skip logo because it is an uploaded file
+        if ($key === 'logo') {
+            continue;
         }
-        return back()->with('success', 'Website settings updated.');
+
+        SiteSetting::updateOrCreate(
+            ['key' => $key],
+            [
+                'value' => $value,
+                'type'  => 'text',
+            ]
+        );
     }
+
+    // Handle logo upload
+    if ($request->hasFile('logo')) {
+
+        $image = $request->file('logo');
+
+        // Get previous logo
+        $oldLogo = SiteSetting::where('key', 'logo')->value('value');
+
+        // Store new logo
+        $imagePath = $image->store('site', 'public');
+
+        // Update database
+        SiteSetting::updateOrCreate(
+            ['key' => 'logo'],
+            [
+                'value' => $imagePath,
+                'type'  => 'image',
+            ]
+        );
+
+        // Delete previous logo
+        if ($oldLogo && Storage::disk('public')->exists($oldLogo)) {
+            Storage::disk('public')->delete($oldLogo);
+        }
+    }
+
+    return redirect()->back()->with(
+        'success',
+        'Website settings updated successfully.'
+    );
+}
+
     public function newsIndex()
     {
         return view('website.news.index', ['items' => NewsArticle::latest()->paginate(15)]);

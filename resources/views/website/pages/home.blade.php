@@ -32,7 +32,7 @@
                 <span class="eyebrow">
                     <span class="eyebrow-dot"></span> Quality Medical Supplies For Better Healthcare</span>
                 <h1>CAREGOFIRST LIMITED
-                    <span>better care.</span>
+                    {{-- <span>better care.</span> --}}
                 </h1>
                 <p> Supplies Medical Equipment, Laboratory Consumables, Diagnostic Reagents, Dialysis Consumables, Dental
                     and Healthcare Products to Hospitals, Laboratories, Clinics and Healthcare Institution, across Tanzania

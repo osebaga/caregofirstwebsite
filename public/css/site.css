@@ -3587,14 +3587,13 @@ a {
 }
 
 .site-logo {
-    border-radius: 30%;
-    background-color: #fff;
     width: 190px;
     max-width: 190px;
     max-height: 64px;
     object-fit: contain;
 
 }
+
 
 @media(max-width:700px) {
     .site-logo {
@@ -3603,5 +3602,422 @@ a {
         max-height: 52px
     }
 }
+
+/* =========================================
+   RESPONSIVE WEBSITE LAYOUT
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* TOP BAR */
+.topbar {
+    width: 100%;
+}
+
+.top-inner {
+    max-width: 1400px;
+    margin: auto;
+    padding: 8px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.top-contact {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.top-promo {
+    text-align: right;
+}
+
+/* HEADER */
+.header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    /* background: #fff; */
+}
+
+.nav-wrap {
+    max-width: 1400px;
+    margin: auto;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.site-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+/* DESKTOP NAVIGATION */
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.nav-links > a,
+.nav-dropdown-toggle {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown-toggle {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 10px 0;
+}
+
+.nav-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    /* background: #fff; */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+    border-radius: 8px;
+    padding: 10px;
+    display: none;
+    z-index: 1001;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    display: block;
+}
+
+.nav-dropdown-menu a {
+    display: block;
+    padding: 11px 12px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-dropdown-menu a:hover {
+    background: #f1f6f7;
+}
+
+/* HEADER ACTIONS */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.nav-actions .btn {
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* MOBILE MENU BUTTON */
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    /* border: 1px solid #e5e7eb; */
+    border-radius: 7px;
+    /* background: #fff; */
+    cursor: pointer;
+    padding: 9px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #123047;
+    border-radius: 3px;
+}
+
+/* FOOTER */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 35px;
+}
+
+.footer-grid > div {
+    min-width: 0;
+}
+
+.footer-grid a {
+    overflow-wrap: anywhere;
+}
+
+.copyright {
+    text-align: center;
+    padding: 20px;
+    line-height: 1.7;
+}
+
+/* WHATSAPP */
+.whatsapp-float {
+    position: fixed;
+    right: 20px;
+    bottom: 25px;
+    z-index: 999;
+}
+
+/* COOKIE NOTICE */
+.cookie-banner {
+    max-width: 650px;
+    width: calc(100% - 30px);
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 2000;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .nav-wrap {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        order: 3;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 0;
+        /* border-top: 1px solid #eee; */
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links > a {
+        padding: 13px 10px;
+        border-bottom: 1px solid #f1f1f1;
+    }
+
+    .nav-dropdown {
+        width: 100%;
+    }
+
+    .nav-dropdown-toggle {
+        width: 100%;
+        text-align: left;
+        padding: 13px 10px;
+        border-bottom: 1px solid #f1f1f1;
+    }
+
+    .nav-dropdown-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        padding-left: 20px;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu {
+        display: none;
+    }
+
+    .nav-dropdown.open .nav-dropdown-menu {
+        display: block;
+    }
+
+    .nav-actions {
+        order: 4;
+        width: 100%;
+        padding: 10px 0;
+        flex-wrap: wrap;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================================
+   MOBILE PHONES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .top-inner {
+        padding: 8px 15px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 5px;
+    }
+
+    .top-contact {
+        justify-content: center;
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .top-promo {
+        text-align: center;
+        font-size: 11px;
+    }
+
+    .nav-wrap {
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    .site-logo {
+        width: 43px;
+        height: 43px;
+    }
+
+    .brand-name {
+        font-size: 13px;
+    }
+
+    .menu-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .nav-actions {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 8px;
+    }
+
+    .nav-actions .btn {
+        padding: 10px 8px;
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-brand {
+        margin-bottom: 12px;
+    }
+
+    .copyright {
+        font-size: 12px;
+        padding: 15px;
+    }
+
+    .cookie-banner {
+        left: 10px;
+        bottom: 10px;
+        width: calc(100% - 20px);
+        padding: 15px;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .cookie-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .cookie-actions .btn {
+        flex: 1 1 100px;
+        font-size: 12px;
+    }
+
+    .whatsapp-float {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+
+    .brand-name {
+        font-size: 11px;
+    }
+
+    .site-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .top-contact {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .nav-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+
 
 

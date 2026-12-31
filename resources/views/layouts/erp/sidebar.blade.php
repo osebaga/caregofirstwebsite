@@ -21,20 +21,86 @@
                             </a>
                         </li>
 
-                        @if(auth()->check() && auth()->user()->role === 'admin')
-                        <li class="menu-title mt-3 opacity-75 small fw-bold text-uppercase text-muted" style="letter-spacing: .5px;">Website Management</li>
-                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('website.index') ? 'active' : '' }}" href="{{ route('website.index') }}"><i class="iconoir-globe menu-icon"></i><span>Website Overview</span></a></li>
-                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('website.about*') ? 'active' : '' }}" href="{{ route('website.about') }}"><i class="iconoir-community menu-icon"></i><span>About Us Content</span></a></li>
-                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('website.contact*') ? 'active' : '' }}" href="{{ route('website.contact') }}"><i class="iconoir-phone menu-icon"></i><span>Contact Details</span></a></li>
-                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('website.settings*') ? 'active' : '' }}" href="{{ route('website.settings') }}"><i class="iconoir-settings menu-icon"></i><span>Website Settings</span></a></li>
-                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('website.sliders*') ? 'active' : '' }}" href="{{ route('website.sliders.index') }}"><i class="iconoir-images menu-icon"></i><span>Homepage Sliders</span></a></li>
-                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('website.news*') ? 'active' : '' }}" href="{{ route('website.news.index') }}"><i class="iconoir-newspaper menu-icon"></i><span>News & Updates</span></a></li>
-                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('website.quotes*') ? 'active' : '' }}" href="{{ route('website.quotes.index') }}"><i class="iconoir-newspaper menu-icon"></i><span>Quotations</span></a></li>
-                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('website.messages*') ? 'active' : '' }}" href="{{ route('website.messages.index') }}"><i class="iconoir-newspaper menu-icon"></i><span>Messages</span></a></li>
-                        {{-- <li class="nav-item"><a class="nav-link {{ request()->routeIs('website.dashboard*') ? 'active' : '' }}" href="{{ route('websitedashboard') }}"><i class="iconoir-newspaper menu-icon"></i><span>Dashboard</span></a></li> --}}
+                                <li class="nav-item">
+                                <a class="nav-link" href="#sidebarwebsite" data-bs-toggle="collapse" role="button"
+                                    aria-expanded="false" aria-controls="sidebarwebsite">
+                                    <i class="iconoir-task-list menu-icon"></i>
+                                    <span>Website Management</span>
+                                </a>
+                                <div class="collapse " id="sidebarwebsite">
+                                    <ul class="nav flex-column">
+                            @if(auth()->check() && auth()->user()->role === 'admin')
+                 
+<li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('website.index') ? 'active' : '' }}"
+       href="{{ route('website.index') }}">
+        <i class="iconoir-globe menu-icon"></i>
+        <span>Website Overview</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('website.about*') ? 'active' : '' }}"
+       href="{{ route('website.about') }}">
+        <i class="iconoir-info-circle menu-icon"></i>
+        <span>About Us Content</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('website.contact*') ? 'active' : '' }}"
+       href="{{ route('website.contact') }}">
+        <i class="iconoir-community menu-icon"></i>
+        <span>Contact Details</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('website.settings*') ? 'active' : '' }}"
+       href="{{ route('website.settings') }}">
+        <i class="iconoir-settings menu-icon"></i>
+        <span>Website Settings</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('website.sliders*') ? 'active' : '' }}"
+       href="{{ route('website.sliders.index') }}">
+        <i class="iconoir-view-grid menu-icon"></i>
+        <span>Homepage Sliders</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('website.news*') ? 'active' : '' }}"
+       href="{{ route('website.news.index') }}">
+        <i class="iconoir-journal menu-icon"></i>
+        <span>News & Updates</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('website.quotes*') ? 'active' : '' }}"
+       href="{{ route('website.quotes.index') }}">
+        <i class="iconoir-page menu-icon"></i>
+        <span>Quotations</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('website.messages*') ? 'active' : '' }}"
+       href="{{ route('website.messages.index') }}">
+        <i class="iconoir-mail menu-icon"></i>
+        <span>Messages</span>
+    </a>
+</li>
 
 
                         @endif
+                                    </ul>
+                                </div>
+                            </li>
+
 
                         @if(auth()->check() && !auth()->user()->role === 'admin')
                         <!-- Kichwa cha Kundi la Moduli (Kama unatumia makundi) -->
