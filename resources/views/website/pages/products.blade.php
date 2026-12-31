@@ -12,13 +12,13 @@
         </div>
         <div class="catalogue-hero-visual">
             <img src="{{ asset('images/medical-hero.webp') }}" alt="Professional medical imaging equipment in a modern clinical room">
-            <div class="catalogue-visual-caption"><span>✚</span><div><strong>Care Comes First.</strong><small>Dependable healthcare solutions</small></div></div>
+            <div class="catalogue-visual-caption"><span>✚</span><div><strong>Quality Medical Supplies For Better Healthcare.</strong><small>Dependable healthcare solutions</small></div></div>
         </div>
     </div>
     <div class="container catalogue-highlights">
         <div><span class="catalogue-highlight-icon">✚</span><div><strong>Healthcare-focused</strong><small>Products for care environments</small></div></div>
         <div><span class="catalogue-highlight-icon">◎</span><div><strong>Helpful product guidance</strong><small>Support when you need it</small></div></div>
-        <div><span class="catalogue-highlight-icon">♡</span><div><strong>People first</strong><small>Care Comes First.</small></div></div>
+        <div><span class="catalogue-highlight-icon">♡</span><div><strong>People first</strong><small>Quality Medical Supplies For Better Healthcare.</small></div></div>
     </div>
 </section>
 

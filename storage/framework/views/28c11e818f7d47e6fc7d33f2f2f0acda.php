@@ -27,8 +27,7 @@
 }
 
 .brand {
-    margin-left: -15px;
-    gap: 10px;
+    margin-left: 0px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -38,7 +37,7 @@
 
 .site-logo {
     margin-left: 0;
-    /* width: 85px;
+    width: 85px;
     height: 85px;
     object-fit: contain;
     border-radius: 50%;
@@ -46,7 +45,7 @@
     background: #ffffff;
     border: 3px solid #078b83;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
-    flex-shrink: 0; */
+    flex-shrink: 0;
     
 }
         .header {
@@ -244,6 +243,10 @@
                 height: auto;
             }
         }
+
+
+
+        
     </style>
 
     <?php echo $__env->yieldPushContent('styles'); ?>
@@ -258,31 +261,39 @@
     ?>
 
     
-    <div class="topbar">
-        <div class="top-inner">
+    
+<div class="topbar">
+    <div class="top-inner" style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px; font-size: 14px;">
 
-            <div class="top-contact">
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($siteSettings['email'])): ?>
-                    <a href="mailto:<?php echo e($siteSettings['email']); ?>">
-                        ✉ <span><?php echo e($siteSettings['email']); ?></span>
-                    </a>
-                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+        <div class="top-contact">
 
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($siteSettings['phone'])): ?>
-                    <a href="tel:<?php echo e(preg_replace('/\D/', '', $siteSettings['phone'])); ?>">
-                        ☎ <span><?php echo e($siteSettings['phone']); ?></span>
-                    </a>
-                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-            </div>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($siteSettings['email'])): ?>
+                <a href="mailto:<?php echo e($siteSettings['email']); ?>">
+                    <span>✉</span>
+                    <?php echo e($siteSettings['email']); ?>
 
-            <span class="top-promo">
-                <?php echo e($siteSettings['tagline'] ?? 'Quality Medical Supplies For Better Healthcare.'); ?>
+                </a>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
-            </span>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($siteSettings['phone'])): ?>
+                <a href="tel:<?php echo e(preg_replace('/\D/', '', $siteSettings['phone'])); ?>">
+                    <span>☎</span>
+                    <?php echo e($siteSettings['phone']); ?>
+
+                </a>
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
         </div>
-    </div>
 
+        
+<span class="top-promo">
+    <?php echo e(!empty($siteSettings['tagline'])
+        ? $siteSettings['tagline']
+        : 'Quality Medical Supplies For Better Healthcare.'); ?>
+
+</span>
+    </div>
+</div>
     
     <header class="header">
 
@@ -502,7 +513,7 @@
 
             <?php echo e($siteSettings['site_name'] ?? 'CAREGOFIRST LIMITED'); ?>
 
-            · Care Comes First.
+            · Quality Medical Supplies For Better Healthcare.
             <?php echo e($siteSettings['footer_text'] ?? 'All rights reserved.'); ?>
 
         </div>

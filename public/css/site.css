@@ -54,13 +54,14 @@ a {
 }
 
 .top-promo {
-    letter-spacing: .1px
+    letter-spacing: .1px;
+    font-style: italic
+    
 }
 
 .header {
     height: 92px;
-    /* background: #ffffff; */
-    background: linear-gradient(100deg, #202e62, #293d78);
+    background: #202d62;
 
     border-bottom: 1px solid #edf0f4;
     position: relative;
@@ -4019,5 +4020,87 @@ img {
 }
 
 
+/* =====================================
+   CAREGOFIRST TOPBAR
+===================================== */
 
+.topbar {
+    display: block !important;
+    width: 100%;
+    background: #202d62;
+    
+    color: #fff;
+}
+
+.top-inner {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 10px 20px;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.top-contact {
+    display: flex !important;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.top-contact a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.top-promo {
+    display: block !important;
+    color: #fff !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-size: 15px;
+    text-align: right;
+    line-height: 1.5;
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+
+    .topbar,
+    .topbar .top-inner,
+    .topbar .top-contact,
+    .topbar .top-promo {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .topbar .top-inner {
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 12px 10px !important;
+        gap: 8px !important;
+    }
+
+    .topbar .top-contact {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 5px !important;
+        font-size: 12px !important;
+    }
+
+    .topbar .top-promo {
+        width: 100% !important;
+        justify-content: center !important;
+        text-align: center !important;
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+        height: auto !important;
+        margin: 0 !important;
+        white-space: normal !important;
+    }
+}
 

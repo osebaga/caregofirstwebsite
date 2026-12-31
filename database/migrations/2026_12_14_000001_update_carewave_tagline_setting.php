@@ -8,7 +8,7 @@ return new class extends Migration
     public function up(): void
     {
         DB::table('site_settings')->where('key', 'tagline')->update([
-            'value' => 'Care Comes First. Dependable healthcare equipment and medical products for better care.',
+            'value' => 'Quality Medical Supplies For Better Healthcare. Dependable healthcare equipment and medical products for better care.',
         ]);
     }
 

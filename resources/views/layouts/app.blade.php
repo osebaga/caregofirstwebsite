@@ -27,8 +27,7 @@
 }
 
 .brand {
-    margin-left: -15px;
-    gap: 10px;
+    margin-left: 0px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -244,6 +243,10 @@
                 height: auto;
             }
         }
+
+
+
+        
     </style>
 
     @stack('styles')
@@ -258,10 +261,10 @@
     @endphp
 
     {{-- Top information bar --}}
-    <div class="topbar">
+    {{-- <div class="topbar">
         <div class="top-inner">
 
-            <div class="top-contact">
+            <div class="top-contact" style="margin-left:-17%; display: flex; gap: 12px; font-size: 20px; align-items: left;">
                 @if (!empty($siteSettings['email']))
                     <a href="mailto:{{ $siteSettings['email'] }}">
                         ✉ <span>{{ $siteSettings['email'] }}</span>
@@ -275,13 +278,43 @@
                 @endif
             </div>
 
-            <span class="top-promo">
+            <span class="top-promo" style="margin-left: 10%; font-size: 20px; text-align: center;">
                 {{ $siteSettings['tagline'] ?? 'Quality Medical Supplies For Better Healthcare.' }}
             </span>
 
         </div>
-    </div>
+    </div> --}}
+<div class="topbar">
+    <div class="top-inner" style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px; font-size: 14px;">
 
+        <div class="top-contact">
+
+            @if (!empty($siteSettings['email']))
+                <a href="mailto:{{ $siteSettings['email'] }}">
+                    <span>✉</span>
+                    {{ $siteSettings['email'] }}
+                </a>
+            @endif
+
+            @if (!empty($siteSettings['phone']))
+                <a href="tel:{{ preg_replace('/\D/', '', $siteSettings['phone']) }}">
+                    <span>☎</span>
+                    {{ $siteSettings['phone'] }}
+                </a>
+            @endif
+
+        </div>
+
+        {{-- <span class="top-promo">
+            {{ $siteSettings['tagline'] ?? 'Quality Medical Supplies For Better Healthcare.' }}
+        </span> --}}
+<span class="top-promo">
+    {{ !empty($siteSettings['tagline'])
+        ? $siteSettings['tagline']
+        : 'Quality Medical Supplies For Better Healthcare.' }}
+</span>
+    </div>
+</div>
     {{-- Main header --}}
     <header class="header">
 
@@ -492,7 +525,7 @@
         <div class="copyright">
             © {{ date('Y') }}
             {{ $siteSettings['site_name'] ?? 'CAREGOFIRST LIMITED' }}
-            · Care Comes First.
+            · Quality Medical Supplies For Better Healthcare.
             {{ $siteSettings['footer_text'] ?? 'All rights reserved.' }}
         </div>
 

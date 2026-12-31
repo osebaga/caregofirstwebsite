@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'About Us | CAREGOFIRST LIMITED')
 @section('meta_description', 'Discover CAREGOFIRST LIMITED, our vision, mission, values and healthcare supply
-    capabilities serving public and private healthcare institutions across Tanzania. Care Comes First.')
+    capabilities serving public and private healthcare institutions across Tanzania. Quality Medical Supplies For Better Healthcare.')
 @section('content')
     @php
         $values =
@@ -40,7 +40,7 @@
             <img src="{{ $about && $about->image ? asset('storage/' . $about->image) : asset('images/medical-hero.webp') }}"
                 alt="CAREGOFIRST LIMITED healthcare supply services">
             <div class="inner-image-note"><span>✚</span>
-                <div><strong>Care Comes First.</strong><small>Our promise in every partnership</small></div>
+                <div><strong>Quality Medical Supplies For Better Healthcare.</strong><small>Our promise in every partnership</small></div>
             </div>
         </div>
     </section>
@@ -56,7 +56,7 @@
             <p>Our product portfolio is designed to address the varied requirements of hospitals, clinics, laboratories,
                 pharmacies, research institutions and veterinary service providers. We focus on understanding each
                 customer's needs and helping them identify suitable products for their work.</p>
-            <p><strong>{{ $about->slogan ?? 'Care Comes First.' }}</strong> guides the way we approach our customers,
+            <p><strong>{{ $about->slogan ?? 'Quality Medical Supplies For Better Healthcare.' }}</strong> guides the way we approach our customers,
                 suppliers and business relationships.</p>
             <a href="{{ route('contact') }}" class="text-link">Get in touch with our team <span>↗</span></a>
         </div>
@@ -206,7 +206,7 @@
     <section class="about-promise">
         <div class="container about-promise-inner">
             <div><span class="eyebrow">OUR OFFICIAL SLOGAN</span>
-                <h2>{{ $about->slogan ?? 'Care Comes First.' }}</h2>
+                <h2>{{ $about->slogan ?? 'Quality Medical Supplies For Better Healthcare.' }}</h2>
                 <p>It is the principle that shapes how we support customers, approach service and build partnerships across
                     the healthcare sector.</p>
             </div>

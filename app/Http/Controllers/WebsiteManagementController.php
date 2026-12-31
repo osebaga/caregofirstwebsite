@@ -25,7 +25,7 @@ class WebsiteManagementController extends Controller
 
     public function about()
     {
-        $about = AboutUs::firstOrCreate([], ['title' => 'Your trusted partner in healthcare solutions.', 'slogan' => 'Care Comes First.', 'is_active' => true]);
+        $about = AboutUs::firstOrCreate([], ['title' => 'Your trusted partner in healthcare solutions.', 'slogan' => 'Quality Medical Supplies For Better Healthcare.', 'is_active' => true]);
         return view('website.about', compact('about'));
     }
 
@@ -49,7 +49,7 @@ class WebsiteManagementController extends Controller
 
     public function contact()
     {
-        $contact = ContactUs::firstOrCreate([], ['title' => "Let's talk about better care.", 'is_active' => true]);
+        $contact = ContactUs::firstOrCreate([], ['title' => "Your Healthcare Supply Partner .", 'is_active' => true]);
         return view('website.contact', compact('contact'));
     }
 
