@@ -483,9 +483,7 @@
     @if (!empty($siteSettings['whatsapp']))
         <a class="whatsapp-float" href="https://wa.me/{{ preg_replace('/\D/', '', $siteSettings['whatsapp']) }}"
             target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-
             ◔
-
         </a>
     @endif
 

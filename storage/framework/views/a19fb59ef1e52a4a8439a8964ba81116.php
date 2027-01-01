@@ -104,7 +104,7 @@
                     </div>
                     <div class="product-info"><small><?php echo e($product->website_category_label); ?></small>
                         <h3><?php echo e($product->name); ?></h3>
-                        <p><?php echo e($product->summary); ?></p><span class="card-link">Explore solution →</span>
+                        <p><?php echo e($product->summary); ?></p><span class="btn btn-success">View Product Details →</span>
                     </div>
                 </a>
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?><?php endif; ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?><?php endif; ?>

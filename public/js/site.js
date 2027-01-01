@@ -270,3 +270,51 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
+
+
+function openProductLightbox(image) {
+
+    const lightbox = document.getElementById('productLightbox');
+    const enlargedImage = document.getElementById('productLightboxImage');
+
+    enlargedImage.src = image.src;
+    enlargedImage.alt = image.alt;
+
+    lightbox.classList.add('active');
+
+    document.body.style.overflow = 'hidden';
+}
+
+function closeProductLightbox(event) {
+
+    const lightbox = document.getElementById('productLightbox');
+
+    if (
+        event.target === lightbox ||
+        event.target.closest('.product-lightbox-close')
+    ) {
+
+        lightbox.classList.remove('active');
+
+        document.body.style.overflow = '';
+
+    }
+}
+
+document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Escape') {
+
+        const lightbox = document.getElementById('productLightbox');
+
+        if (lightbox) {
+
+            lightbox.classList.remove('active');
+
+            document.body.style.overflow = '';
+
+        }
+
+    }
+
+});

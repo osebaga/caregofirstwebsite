@@ -400,17 +400,7 @@ a {
     place-items: center
 }
 
-.product-art span, .product-detail-art {
-    width: 76px;
-    height: 76px;
-    border-radius: 24px;
-    background: #fff;
-    color: var(--blue);
-    font-size: 34px;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 8px 25px #263b5715
-}
+
 
 .product-info, .news-info {
     padding: 23px
@@ -615,13 +605,102 @@ a {
     text-align: justify;
 }
 
+
+/* Product image */
 .product-detail-art {
-    width: 100%;
-    height: 360px;
-    border-radius: 18px;
+    width: 80%;
+    height: 100%;
+    border-radius: 30px;
+    border: 10px solid;
     background: linear-gradient(135deg, #edf4fb, #eaf5ed);
-    font-size: 75px
+    font-size: 75px;
+    overflow: hidden;
 }
+
+.product-zoom-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.35s ease;
+}
+
+.product-zoom-image:hover {
+    transform: scale(1.04);
+}
+
+/* Lightbox */
+.product-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.93);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.product-lightbox.active {
+    display: flex;
+}
+
+.product-lightbox img {
+    max-width: 90%;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    cursor: zoom-out;
+    animation: productZoomIn 0.3s ease;
+}
+
+.product-lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 42px;
+    color: #fff;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 100000;
+}
+
+@keyframes productZoomIn {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-detail-art {
+        width: 100%;
+        min-height: 280px;
+    }
+
+    .product-lightbox {
+        padding: 15px;
+    }
+
+    .product-lightbox img {
+        max-width: 100%;
+        max-height: 80vh;
+    }
+
+    .product-lightbox-close {
+        top: 10px;
+        right: 15px;
+    }
+}
+
 
 .article-body {
     max-width: 850px;
@@ -1307,7 +1386,7 @@ a {
 }
 
 .product-art span, .product-detail-art {
-    color: #178e44
+    color: #2eb361
 }
 
 .product-card:hover, .news-card:hover {

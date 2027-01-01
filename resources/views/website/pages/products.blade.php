@@ -40,13 +40,13 @@
         <a class="product-card catalogue-card" href="{{ route('products.show',$product->slug) }}">
             <div class="product-art catalogue-product-art">
                 @if($product->image)<img src="{{ $product->website_image_url }}" alt="{{ $product->name }}">@else<span>✚</span>@endif
-                <span class="product-art-badge">CAREGOFIRST</span>
+                {{-- <span class="product-art-badge">CAREGOFIRST</span> --}}
             </div>
             <div class="product-info">
                 <small>{{ optional($product->productCategory)->name ?? $product->website_category_label ?? 'Healthcare product' }}</small>
                 <h3>{{ $product->name }}</h3>
                 <p>{{ $product->summary }}</p>
-                <span class="card-link">View product details <span>↗</span></span>
+                <span class="btn btn-success">View product details <span>↗</span></span>
             </div>
         </a>
         @empty

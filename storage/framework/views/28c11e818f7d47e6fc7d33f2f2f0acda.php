@@ -494,16 +494,12 @@
     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($siteSettings['whatsapp'])): ?>
         <a class="whatsapp-float" href="https://wa.me/<?php echo e(preg_replace('/\D/', '', $siteSettings['whatsapp'])); ?>"
             target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-
             ◔
-
         </a>
     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
     
-    <button class="accessibility" type="button" aria-label="Accessibility options">
-        ♿
-    </button>
+    
 
     
     <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie preferences">

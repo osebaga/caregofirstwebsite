@@ -105,7 +105,7 @@
                     </div>
                     <div class="product-info"><small>{{ $product->website_category_label }}</small>
                         <h3>{{ $product->name }}</h3>
-                        <p>{{ $product->summary }}</p><span class="card-link">Explore solution →</span>
+                        <p>{{ $product->summary }}</p><span class="btn btn-success">View Product Details →</span>
                     </div>
                 </a>
             @empty
