@@ -37,6 +37,8 @@ public function run(): void
         'permissions' => ['view_permissions', 'create_permissions', 'edit_permissions', 'delete_permissions'],
         'roles' => ['view_roles', 'create_roles', 'edit_roles', 'delete_roles'],
         'userSettings' => ['manage_settings','view_settings'],
+        'websiteManagement' => ['view_website'],
+
     ];
 
     // Create Permissions

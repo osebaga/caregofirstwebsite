@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
         $this->call([
             IdentityTablesSeeder::class,
-            ProductSeeder::class,
+            // ProductSeeder::class,
             RolesAndPermissionsSeeder::class,
             WakalaProviderSeeder::class
         ]);

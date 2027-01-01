@@ -31,109 +31,8 @@ class IdentityTablesSeeder extends Seeder
                 'slug' => 'apple',
                 'created_at' => now(),
                 'updated_at' => now(),
-            ],
-            [
-                'name' => 'Samsung',
-                'slug' => 'samsung',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'LG',
-                'slug' => 'lg',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Sony',
-                'slug' => 'sony',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Dell',
-                'slug' => 'dell',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'HP',
-                'slug' => 'hp',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Lenovo',
-                'slug' => 'lenovo',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Canon',
-                'slug' => 'canon',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Epson',
-                'slug' => 'epson',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Dangote',
-                'slug' => 'dangote',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Twiga',
-                'slug' => 'twiga',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Simba',
-                'slug' => 'simba',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Crown Paints',
-                'slug' => 'crown-paints',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Plascon',
-                'slug' => 'plascon',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Coca Cola',
-                'slug' => 'coca-cola',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Pepsi',
-                'slug' => 'pepsi',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Azam',
-                'slug' => 'azam',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'name' => 'Mo',
-                'slug' => 'mo',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+             ],
+            
         ]);
 
         // 3. Units of Measurement (UoM)
@@ -227,14 +126,14 @@ class IdentityTablesSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now()
             ],
-            [
-                'name' => 'Bakhresa Group',
-                'phone' => '+255784111222',
-                'email' => 'sales@bakhresa.com',
-                'address' => 'Vingunguti, Dar es Salaam',
-                'created_at' => now(),
-                'updated_at' => now()
-            ],
+            // [
+            //     'name' => 'Bakhresa Group',
+            //     'phone' => '+255784111222',
+            //     'email' => 'sales@bakhresa.com',
+            //     'address' => 'Vingunguti, Dar es Salaam',
+            //     'created_at' => now(),
+            //     'updated_at' => now()
+            // ],
         ];
         DB::table('suppliers')->insert($suppliers);
 
@@ -247,13 +146,13 @@ class IdentityTablesSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now()
             ],
-            [
-                'name' => 'Ananilea George',
-                'phone' => '+255767555444',
-                'address' => 'Sinza, Dar es Salaam',
-                'created_at' => now(),
-                'updated_at' => now()
-            ],
+            // [
+            //     'name' => 'Ananilea George',
+            //     'phone' => '+255767555444',
+            //     'address' => 'Sinza, Dar es Salaam',
+            //     'created_at' => now(),
+            //     'updated_at' => now()
+            // ],
         ];
         DB::table('customers')->insert($customers);
 
