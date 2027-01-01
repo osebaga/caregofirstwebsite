@@ -5,13 +5,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta name="description"
-        content="@yield('meta_description', 'CAREGOFIRST LIMITED supplies medical equipment, laboratory products and healthcare supplies across Tanzania.')">
+    <meta name="description" content="@yield('meta_description', 'CAREGOFIRST LIMITED supplies medical equipment, laboratory products and healthcare supplies across Tanzania.')">
 
     <title>@yield('title', 'CAREGOFIRST LIMITED') | CAREGOFIRST LIMITED</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="shortcut icon" href="{{ asset('assets/images/logo.png') }}">
 
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
@@ -22,32 +22,33 @@
     {{-- Navigation-specific responsive styles --}}
     <style>
         /* Move logo closer to the left edge */
-.nav-wrap {
-    padding-left: 0;
-}
+        .nav-wrap {
+            padding-left: 0;
+        }
 
-.brand {
-    margin-left: 0px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-/* Align logo and company name */
+        .brand {
+            margin-left: 0px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
+        /* Align logo and company name */
 
-.site-logo {
-    margin-left: 0;
-    width: 85px;
-    height: 85px;
-    object-fit: contain;
-    border-radius: 50%;
-    padding: 4px;
-    background: #ffffff;
-    border: 3px solid #078b83;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
-    flex-shrink: 0;
-    
-}
+        .site-logo {
+            margin-left: 0;
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            border-radius: 50%;
+            padding: 4px;
+            background: #ffffff;
+            border: 3px solid #078b83;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            flex-shrink: 0;
+
+        }
+
         .header {
             position: relative;
             z-index: 1000;
@@ -59,7 +60,8 @@
 
         .nav-links {
             display: flex;
-            align-items: center;
+            align-items: right;
+
         }
 
         .nav-dropdown {
@@ -86,13 +88,13 @@
             min-width: 230px;
             z-index: 2000;
             background: #fff;
-            
+
             box-shadow: 0 12px 30px rgba(0, 0, 0, .13);
             border-radius: 8px;
             padding: 8px 0;
         }
 
-        .nav-dropdown.is-open > .nav-dropdown-menu {
+        .nav-dropdown.is-open>.nav-dropdown-menu {
             display: block;
         }
 
@@ -127,24 +129,24 @@
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 1px;
         }
 
         /* Footer logo */
-.footer .site-logo {
-    width: 70px;
-    height: 70px;
-}
+        .footer .site-logo {
+            width: 70px;
+            height: 70px;
+        }
 
         @media (max-width: 991px) {
             .nav-wrap {
                 flex-wrap: wrap;
             }
 
-                .site-logo {
-        width: 70px;
-        height: 70px;
-    }
+            .site-logo {
+                width: 70px;
+                height: 70px;
+            }
 
             .menu-toggle {
                 display: block;
@@ -165,7 +167,7 @@
                 gap: 0;
                 padding: 12px 18px;
                 /* background: #fff; */
-                    background: linear-gradient(100deg, #202e62, #202e62);
+                background: linear-gradient(100deg, #202e62, #202e62);
 
                 box-shadow: 0 12px 25px rgba(0, 0, 0, .12);
                 z-index: 2000;
@@ -175,7 +177,7 @@
                 display: flex !important;
             }
 
-            .nav-links > a {
+            .nav-links>a {
                 display: block;
                 width: 100%;
                 padding: 13px 10px;
@@ -206,7 +208,7 @@
                 background: #f7fafb;
             }
 
-            .nav-dropdown.is-open > .nav-dropdown-menu {
+            .nav-dropdown.is-open>.nav-dropdown-menu {
                 display: block !important;
             }
 
@@ -229,10 +231,10 @@
                 text-align: center;
             }
 
-        .site-logo {
-        width: 60px;
-        height: 60px;
-    }
+            .site-logo {
+                width: 60px;
+                height: 60px;
+            }
 
             .brand-name {
                 font-size: 15px;
@@ -243,10 +245,6 @@
                 height: auto;
             }
         }
-
-
-
-        
     </style>
 
     @stack('styles')
@@ -260,61 +258,38 @@
             : asset('assets/images/logo.png');
     @endphp
 
-    {{-- Top information bar --}}
-    {{-- <div class="topbar">
-        <div class="top-inner">
+    <div class="topbar">
+        <div class="top-inner"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px; font-size: 14px;">
 
-            <div class="top-contact" style="margin-left:-17%; display: flex; gap: 12px; font-size: 20px; align-items: left;">
+            <div class="top-contact">
+
                 @if (!empty($siteSettings['email']))
                     <a href="mailto:{{ $siteSettings['email'] }}">
-                        ✉ <span>{{ $siteSettings['email'] }}</span>
+                        <span>✉</span>
+                        {{ $siteSettings['email'] }}
                     </a>
                 @endif
 
                 @if (!empty($siteSettings['phone']))
                     <a href="tel:{{ preg_replace('/\D/', '', $siteSettings['phone']) }}">
-                        ☎ <span>{{ $siteSettings['phone'] }}</span>
+                        <span>☎</span>
+                        {{ $siteSettings['phone'] }}
                     </a>
                 @endif
+
             </div>
 
-            <span class="top-promo" style="margin-left: 10%; font-size: 20px; text-align: center;">
-                {{ $siteSettings['tagline'] ?? 'Quality Medical Supplies For Better Healthcare.' }}
-            </span>
-
-        </div>
-    </div> --}}
-<div class="topbar">
-    <div class="top-inner" style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px; font-size: 14px;">
-
-        <div class="top-contact">
-
-            @if (!empty($siteSettings['email']))
-                <a href="mailto:{{ $siteSettings['email'] }}">
-                    <span>✉</span>
-                    {{ $siteSettings['email'] }}
-                </a>
-            @endif
-
-            @if (!empty($siteSettings['phone']))
-                <a href="tel:{{ preg_replace('/\D/', '', $siteSettings['phone']) }}">
-                    <span>☎</span>
-                    {{ $siteSettings['phone'] }}
-                </a>
-            @endif
-
-        </div>
-
-        {{-- <span class="top-promo">
+            {{-- <span class="top-promo">
             {{ $siteSettings['tagline'] ?? 'Quality Medical Supplies For Better Healthcare.' }}
         </span> --}}
-<span class="top-promo">
-    {{ !empty($siteSettings['tagline'])
-        ? $siteSettings['tagline']
-        : 'Quality Medical Supplies For Better Healthcare.' }}
-</span>
+            <span class="top-promo">
+                {{ !empty($siteSettings['tagline'])
+                    ? $siteSettings['tagline']
+                    : 'Quality Medical Supplies For Better Healthcare.' }}
+            </span>
+        </div>
     </div>
-</div>
     {{-- Main header --}}
     <header class="header">
 
@@ -323,9 +298,7 @@
             {{-- Brand --}}
             <a href="{{ route('home') }}" class="brand" aria-label="CAREGOFIRST LIMITED home">
 
-                <img class="site-logo"
-                    src="{{ $publicLogo }}"
-                    alt="CAREGOFIRST LIMITED official logo">
+                <img class="site-logo" src="{{ $publicLogo }}" alt="CAREGOFIRST LIMITED official logo">
 
                 <span class="brand-name">
                     {{ $siteSettings['site_name'] ?? 'CAREGOFIRST LIMITED' }}
@@ -334,42 +307,30 @@
             </a>
 
             {{-- Mobile menu button --}}
-            <button
-                class="menu-toggle"
-                id="menuToggle"
-                type="button"
-                aria-label="Open navigation menu"
-                aria-controls="mainNavigation"
-                aria-expanded="false">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu"
+                aria-controls="mainNavigation" aria-expanded="false">
                 ☰
             </button>
 
             {{-- Main navigation --}}
-            <nav class="nav-links" id="mainNavigation" aria-label="Main navigation">
+            <nav class="nav-links" style="margin-left: 20%" id="mainNavigation" aria-label="Main navigation">
 
-                <a class="{{ request()->routeIs('home') ? 'active' : '' }}"
-                    href="{{ route('home') }}">
+                <a class="{{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">
                     Home
                 </a>
 
-                <a class="{{ request()->routeIs('about') ? 'active' : '' }}"
-                    href="{{ route('about') }}">
+                <a class="{{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">
                     About Us
                 </a>
 
-                <a class="{{ request()->routeIs('products*') ? 'active' : '' }}"
-                    href="{{ route('products') }}">
+                <a class="{{ request()->routeIs('products*') ? 'active' : '' }}" href="{{ route('products') }}">
                     Products
                 </a>
 
                 {{-- Dropdown --}}
                 <div class="nav-dropdown" id="productsDropdown">
 
-                    <button
-                        type="button"
-                        class="nav-dropdown-toggle"
-                        id="productsDropdownToggle"
-                        aria-expanded="false"
+                    <button type="button" class="nav-dropdown-toggle" id="productsDropdownToggle" aria-expanded="false"
                         aria-controls="productsDropdownMenu">
 
                         <span>Our Products &amp; Solutions</span>
@@ -377,10 +338,7 @@
 
                     </button>
 
-                    <div
-                        class="nav-dropdown-menu"
-                        id="productsDropdownMenu"
-                        aria-hidden="true">
+                    <div class="nav-dropdown-menu" id="productsDropdownMenu" aria-hidden="true">
 
                         <a href="{{ route('brands') }}">
                             Brands &amp; Manufacturers
@@ -398,26 +356,24 @@
 
                 </div>
 
-                <a class="{{ request()->routeIs('news*') ? 'active' : '' }}"
-                    href="{{ route('news') }}">
-                    News  &amp; Updates
+                <a class="{{ request()->routeIs('news*') ? 'active' : '' }}" href="{{ route('news') }}">
+                    News &amp; Updates
                 </a>
 
-                <a class="{{ request()->routeIs('contact*') ? 'active' : '' }}"
-                    href="{{ route('contact') }}">
+                <a class="{{ request()->routeIs('contact*') ? 'active' : '' }}" href="{{ route('contact') }}">
                     Contact Us
                 </a>
 
             </nav>
 
             {{-- Login and quotation links --}}
-            <div class="nav-actions">
+            <div class="nav-actions" style="margin-left: -4%">
 
-                <a class="btn btn-small" href="{{ route('login') }}">
+                <a class="btn btn-small" style="background-color:#078b83" href="{{ route('login') }}">
                     Login
                 </a>
 
-                <a class="btn btn-small" href="{{ route('quote.cart') }}">
+                <a class="btn btn-small" style="background-color: #267c0e; color: white;" href="{{ route('quote.cart') }}">
                     Request a Quotation
 
                     @if (($quoteCartCount ?? 0) > 0)
@@ -449,9 +405,7 @@
 
                 <a href="{{ route('home') }}" class="brand footer-brand">
 
-                    <img class="site-logo"
-                        src="{{ $publicLogo }}"
-                        alt="CAREGOFIRST LIMITED official logo">
+                    <img class="site-logo" src="{{ $publicLogo }}" alt="CAREGOFIRST LIMITED official logo">
 
                     <span class="brand-name">
                         {{ $siteSettings['site_name'] ?? 'CAREGOFIRST LIMITED' }}
@@ -507,15 +461,11 @@
                 </a>
 
                 @foreach (['facebook' => 'Facebook', 'instagram' => 'Instagram', 'linkedin' => 'LinkedIn'] as $socialKey => $socialLabel)
-
                     @if (!empty($siteSettings[$socialKey]))
-                        <a href="{{ $siteSettings[$socialKey] }}"
-                            target="_blank"
-                            rel="noopener noreferrer">
+                        <a href="{{ $siteSettings[$socialKey] }}" target="_blank" rel="noopener noreferrer">
                             {{ $socialLabel }}
                         </a>
                     @endif
-
                 @endforeach
 
             </div>
@@ -533,17 +483,12 @@
 
     {{-- WhatsApp floating button --}}
     @if (!empty($siteSettings['whatsapp']))
-
-        <a class="whatsapp-float"
-            href="https://wa.me/{{ preg_replace('/\D/', '', $siteSettings['whatsapp']) }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp">
+        <a class="whatsapp-float" href="https://wa.me/{{ preg_replace('/\D/', '', $siteSettings['whatsapp']) }}"
+            target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
 
             ◔
 
         </a>
-
     @endif
 
     {{-- Accessibility button --}}
@@ -552,10 +497,7 @@
     </button>
 
     {{-- Cookie notice --}}
-    <div class="cookie-banner"
-        id="cookieBanner"
-        role="dialog"
-        aria-label="Cookie preferences">
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie preferences">
 
         <button class="cookie-close" type="button" aria-label="Close cookie notice">
             ×
@@ -596,9 +538,10 @@
     {{-- Existing website scripts --}}
     <script src="{{ asset('js/site.js') }}"></script>
 
- 
+
 
     @stack('scripts')
 
 </body>
+
 </html>
