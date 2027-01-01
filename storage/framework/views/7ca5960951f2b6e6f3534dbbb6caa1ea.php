@@ -1,7 +1,0 @@
-<?php $__env->startSection('title','Track a Quotation'); ?>
-<?php $__env->startSection('content'); ?>
-<section class="page-hero"><span class="eyebrow">CUSTOMER SERVICE</span><h1>Track your quotation</h1><p>Enter the reference number from your confirmation and the email address used when submitting the request.</p></section>
-<section class="section container quote-track-wrap"><form method="POST" action="<?php echo e(route('quote.track')); ?>" class="quote-track-form"><?php echo csrf_field(); ?> <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($errors->any()): ?><div class="quote-alert error"><?php echo e($errors->first()); ?></div><?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?><label>Quotation reference<input name="reference" value="<?php echo e(old('reference')); ?>" placeholder="CGF-YYMMDD-XXXXXX" required></label><label>Email address<input type="email" name="email" value="<?php echo e(old('email')); ?>" required></label><button class="btn" type="submit">Check status</button></form></section>
-<?php $__env->stopSection(); ?>
-
-<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /home/jodam/Documents/projects/caregofirstwebsite/resources/views/website/pages/quotes/track.blade.php ENDPATH**/ ?>

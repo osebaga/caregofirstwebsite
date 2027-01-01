@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en">
-
+    @php
+        $publicLogo = !empty($siteSettings['logo'])
+            ? asset('storage/' . $siteSettings['logo'])
+            : asset('assets/images/logo.png');
+    @endphp
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,8 +15,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="shortcut icon" href="{{ asset('assets/images/logo.png') }}">
-
+    {{-- <link rel="shortcut icon" href="{{ asset('assets/images/logo.png') }}">--}}
+<link rel="icon" type="image/png" href="{{ $publicLogo }}"> 
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -252,12 +256,6 @@
 
 <body>
 
-    @php
-        $publicLogo = !empty($siteSettings['logo'])
-            ? asset('storage/' . $siteSettings['logo'])
-            : asset('assets/images/logo.png');
-    @endphp
-
     <div class="topbar">
         <div class="top-inner"
             style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px; font-size: 14px;">
@@ -492,9 +490,9 @@
     @endif
 
     {{-- Accessibility button --}}
-    <button class="accessibility" type="button" aria-label="Accessibility options">
+    {{-- <button class="accessibility" type="button" aria-label="Accessibility options">
         ♿
-    </button>
+    </button> --}}
 
     {{-- Cookie notice --}}
     <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie preferences">
