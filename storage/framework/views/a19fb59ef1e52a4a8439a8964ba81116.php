@@ -115,9 +115,8 @@
     </section>
     <section class="brand-promise">
         <div class="container promise-inner">
-            <div><span class="eyebrow">THE CAREGOFIRST PROMISE</span>
-                <h2>Quality Medical Supplies For Better Healthcare
-.</h2>
+            <div><span class="eyebrow">OUR COMMITMENT </span>
+                <h2>Supporting Healthcare Through Reliable Medical Supplies.</h2>
                 <p>We believe dependable products, thoughtful service and strong partnerships help healthcare professionals
                     focus on what matters most: caring for people.</p>
             </div><a href="<?php echo e(route('about')); ?>" class="btn btn-white" style="color: white">Discover CAREGOFIRST LIMITED
@@ -153,7 +152,7 @@
         <div class="container contact-cta-inner">
             <div><span class="eyebrow">LET'S WORK TOGETHER</span>
                 <h2> Your Trusted Partner in Healthcare Supplies. .</h2>
-                <p>Looking for reliable medical equipment, laboratory products and healthcare supplies? Our team is ready to help you find the right solutions for your facility.</p>
+                <p>Looking for reliable medical equipment, laboratory products and healthcare supplies? Our team is ready to help you find the right solutions for your facility</p>
             </div><a href="<?php echo e(route('quote.cart')); ?>" class="btn">Request a Quotation <span>↗</span></a>
         </div>
     </section>

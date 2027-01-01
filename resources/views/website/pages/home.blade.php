@@ -116,9 +116,8 @@
     </section>
     <section class="brand-promise">
         <div class="container promise-inner">
-            <div><span class="eyebrow">THE CAREGOFIRST PROMISE</span>
-                <h2>Quality Medical Supplies For Better Healthcare
-.</h2>
+            <div><span class="eyebrow">OUR COMMITMENT </span>
+                <h2>Supporting Healthcare Through Reliable Medical Supplies.</h2>
                 <p>We believe dependable products, thoughtful service and strong partnerships help healthcare professionals
                     focus on what matters most: caring for people.</p>
             </div><a href="{{ route('about') }}" class="btn btn-white" style="color: white">Discover CAREGOFIRST LIMITED

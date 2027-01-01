@@ -16,11 +16,17 @@ class IdentityTablesSeeder extends Seeder
     {
         // 1. Categories
         $categories = [
-            ['name' => 'Electronics', 'slug' => 'electronics', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Medical & Laboratory Equipment', 'slug' => 'medical-laboratory-equipment', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'IVD & Diagnostic Products', 'slug' => 'IVD-diagnostic-products', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Microbiology Supplies', 'slug' => 'microbiology-supplies', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Medical Consumables & Disposables', 'slug' => 'medical-consumables-disposables', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Infection Prevention & Control', 'slug' => 'infection-prevention-control', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Dialysis Products', 'slug' => 'dialysis-products', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Veterinary Products', 'slug' => 'veterinary-products', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Dental Products', 'slug' => 'dental-products', 'created_at' => now(), 'updated_at' => now()],
             ['name' => 'Pharmaceuticals', 'slug' => 'pharmaceuticals', 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'Stationery', 'slug' => 'stationery', 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'Food & Beverages', 'slug' => 'food-beverages', 'created_at' => now(), 'updated_at' => now()],
-        ];
+
+            ];
         DB::table('categories')->insert($categories);
 
         // 2. Brands

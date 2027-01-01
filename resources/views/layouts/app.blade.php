@@ -383,7 +383,7 @@
                         aria-hidden="true">
 
                         <a href="{{ route('brands') }}">
-                            Brands &amp; Partners
+                            Brands &amp; Manufacturers
                         </a>
 
                         <a href="{{ route('industries') }}">
@@ -391,7 +391,7 @@
                         </a>
 
                         <a href="{{ route('procurement') }}">
-                            Procurement Services
+                            Procurement &amp; Tender Support
                         </a>
 
                     </div>
@@ -400,7 +400,7 @@
 
                 <a class="{{ request()->routeIs('news*') ? 'active' : '' }}"
                     href="{{ route('news') }}">
-                    News
+                    News  &amp; Updates
                 </a>
 
                 <a class="{{ request()->routeIs('contact*') ? 'active' : '' }}"
@@ -473,9 +473,9 @@
                 <a href="{{ route('home') }}">Home</a>
                 <a href="{{ route('about') }}">About Us</a>
                 <a href="{{ route('products') }}">Our Products</a>
-                <a href="{{ route('brands') }}">Brands &amp; Partners</a>
+                <a href="{{ route('brands') }}">Brands &amp; Manufacturers</a>
                 <a href="{{ route('industries') }}">Industries We Serve</a>
-                <a href="{{ route('procurement') }}">Procurement Services</a>
+                <a href="{{ route('procurement') }}">Procurement &amp; Tender Support</a>
                 <a href="{{ route('quote.track.form') }}">Track a Quotation</a>
                 <a href="{{ route('news') }}">News &amp; Updates</a>
 
@@ -484,7 +484,7 @@
             {{-- Contact information --}}
             <div>
 
-                <h4>Get in Touch</h4>
+                <h4>Contact Us</h4>
 
                 @if (!empty($siteSettings['address']))
                     <p>{{ $siteSettings['address'] }}</p>
@@ -525,7 +525,7 @@
         <div class="copyright">
             © {{ date('Y') }}
             {{ $siteSettings['site_name'] ?? 'CAREGOFIRST LIMITED' }}
-            · Quality Medical Supplies For Better Healthcare.
+            Quality Medical Supplies For Better Healthcare.
             {{ $siteSettings['footer_text'] ?? 'All rights reserved.' }}
         </div>
 

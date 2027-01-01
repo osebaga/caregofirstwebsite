@@ -363,7 +363,7 @@
                         aria-hidden="true">
 
                         <a href="<?php echo e(route('brands')); ?>">
-                            Brands &amp; Partners
+                            Brands &amp; Manufacturers
                         </a>
 
                         <a href="<?php echo e(route('industries')); ?>">
@@ -371,7 +371,7 @@
                         </a>
 
                         <a href="<?php echo e(route('procurement')); ?>">
-                            Procurement Services
+                            Procurement &amp; Tender Support
                         </a>
 
                     </div>
@@ -380,7 +380,7 @@
 
                 <a class="<?php echo e(request()->routeIs('news*') ? 'active' : ''); ?>"
                     href="<?php echo e(route('news')); ?>">
-                    News
+                    News  &amp; Updates
                 </a>
 
                 <a class="<?php echo e(request()->routeIs('contact*') ? 'active' : ''); ?>"
@@ -456,9 +456,9 @@
                 <a href="<?php echo e(route('home')); ?>">Home</a>
                 <a href="<?php echo e(route('about')); ?>">About Us</a>
                 <a href="<?php echo e(route('products')); ?>">Our Products</a>
-                <a href="<?php echo e(route('brands')); ?>">Brands &amp; Partners</a>
+                <a href="<?php echo e(route('brands')); ?>">Brands &amp; Manufacturers</a>
                 <a href="<?php echo e(route('industries')); ?>">Industries We Serve</a>
-                <a href="<?php echo e(route('procurement')); ?>">Procurement Services</a>
+                <a href="<?php echo e(route('procurement')); ?>">Procurement &amp; Tender Support</a>
                 <a href="<?php echo e(route('quote.track.form')); ?>">Track a Quotation</a>
                 <a href="<?php echo e(route('news')); ?>">News &amp; Updates</a>
 
@@ -467,7 +467,7 @@
             
             <div>
 
-                <h4>Get in Touch</h4>
+                <h4>Contact Us</h4>
 
                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(!empty($siteSettings['address'])): ?>
                     <p><?php echo e($siteSettings['address']); ?></p>
@@ -513,7 +513,7 @@
 
             <?php echo e($siteSettings['site_name'] ?? 'CAREGOFIRST LIMITED'); ?>
 
-            · Quality Medical Supplies For Better Healthcare.
+            Quality Medical Supplies For Better Healthcare.
             <?php echo e($siteSettings['footer_text'] ?? 'All rights reserved.'); ?>
 
         </div>
